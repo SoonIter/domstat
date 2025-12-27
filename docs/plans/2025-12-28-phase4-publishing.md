@@ -29,7 +29,7 @@ Update `package.json` to include:
   "author": "SoonIter",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anthropics/domstat"
+    "url": "https://github.com/sooniter/domstat"
   },
   "engines": {
     "node": ">=18"
