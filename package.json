@@ -1,7 +1,10 @@
 {
-  "name": "domstats",
+  "name": "domstat",
   "version": "1.0.0",
   "type": "module",
+  "bin": {
+    "domstat": "./dist/index.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
