@@ -18,23 +18,31 @@ npm install -g @soonit/domstat
 
 ## Quick Start
 
-### 1. Start Chrome with Remote Debugging
+### 1. Launch Chrome with Remote Debugging
+
+```bash
+domstat launch
+```
+
+Or start Chrome manually:
 
 ```bash
 # macOS
 /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
-  --remote-debugging-port=9222
+  --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-debug
 
 # Linux
-google-chrome --remote-debugging-port=9222
+google-chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-debug
 
 # Windows
-"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir=%TEMP%\chrome-debug
 ```
 
-### 2. Navigate to Your Page
+### 2. Check Connection
 
-Open your dev server (e.g., `http://localhost:3000`) in Chrome.
+```bash
+domstat ping
+```
 
 ### 3. Query the DOM
 
@@ -50,6 +58,8 @@ domstat query ".nav-bar > span"
 domstat <command> [options]
 
 Commands:
+  launch              Launch Chrome with remote debugging enabled
+  ping                Check if Chrome CDP is reachable
   query <selector>    Query DOM elements matching the CSS selector
 
 Options:
@@ -111,13 +121,24 @@ AI should assert state.
 
 ## Example usage
 
+Launch Chrome and check connection:
+
+```bash
+$ domstat launch
+Chrome launched on port 9222
+
+$ domstat ping
+{
+  "connected": true,
+  "url": "http://localhost:3000/",
+  "title": "My App"
+}
+```
+
 Query DOM state (jQuery‑like):
 
 ```bash
-domstat query ".nav-bar > span"
-```
-
-```json
+$ domstat query ".nav-bar > span"
 {
   "exists": true,
   "count": 1,
