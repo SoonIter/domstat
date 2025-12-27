@@ -54,7 +54,9 @@ async function querySelector(selector: string): Promise<QueryResult> {
     });
 
     if (result.exceptionDetails) {
-      throw new Error(result.exceptionDetails.text);
+      console.error('Error evaluating expression:', result.exceptionDetails);
+
+      throw new Error(result.exceptionDetails.text || 'Unknown error');
     }
 
     return result.result.value as QueryResult;

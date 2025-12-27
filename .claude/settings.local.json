@@ -2,7 +2,13 @@
   "permissions": {
     "allow": [
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Skill(superpowers:writing-plans)",
+      "Bash(git rev-parse:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx rstest:*)",
+      "Bash(npm test:*)",
+      "Bash(npx biome check:*)"
     ]
   }
 }
