@@ -1,6 +1,6 @@
 {
   "name": "@soonit/domstat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Query browser runtime state for AI agents via Chrome DevTools Protocol",
   "keywords": [
     "cli",

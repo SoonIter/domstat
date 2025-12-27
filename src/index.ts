@@ -3,6 +3,7 @@
 import { launch } from './commands/launch';
 import { ping } from './commands/ping';
 import { query } from './commands/query';
+import { version } from '../package.json'
 import type { CDPOptions } from './types';
 
 function printUsage(): void {
@@ -30,7 +31,7 @@ Examples:
 }
 
 function printVersion(): void {
-  console.log('domstat v0.1.0');
+  console.log(`domstat v${version}`);
 }
 
 function parseArgs(args: string[]): {
