@@ -40,6 +40,9 @@ export async function query(
     await client.connect();
     const expression = buildQueryExpression(selector);
     return await client.evaluate<QueryResult>(expression);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`Failed to query selector "${selector}": ${message}`);
   } finally {
     await client.disconnect();
   }
