@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { launch } from './commands/launch';
+import { ping } from './commands/ping';
 import { query } from './commands/query';
 import type { CDPOptions } from './types';
 
@@ -8,6 +10,8 @@ function printUsage(): void {
 Usage: domstat <command> [options]
 
 Commands:
+  launch              Launch Chrome with remote debugging enabled
+  ping                Check if Chrome CDP is reachable
   query <selector>    Query DOM elements matching the selector
 
 Options:
@@ -17,6 +21,9 @@ Options:
   --version           Show version
 
 Examples:
+  domstat launch
+  domstat launch --port 9333
+  domstat ping
   domstat query "body"
   domstat query ".nav-bar > span" --port 9222
 `);
@@ -77,6 +84,48 @@ function parseArgs(args: string[]): {
   return result;
 }
 
+async function handleLaunch(options: CDPOptions): Promise<void> {
+  const result = await launch({ port: options.port });
+  console.log(result.message);
+  process.exit(result.launched || result.alreadyRunning ? 0 : 1);
+}
+
+async function handlePing(options: CDPOptions): Promise<void> {
+  const result = await ping(options);
+  console.log(JSON.stringify(result, null, 2));
+  process.exit(result.connected ? 0 : 1);
+}
+
+async function handleQuery(
+  selector: string,
+  options: CDPOptions,
+): Promise<void> {
+  try {
+    const result = await query(selector, options);
+    console.log(JSON.stringify(result, null, 2));
+  } catch (error) {
+    if (error instanceof Error) {
+      if (error.message.includes('ECONNREFUSED')) {
+        console.error('Error: Cannot connect to Chrome.');
+        console.error('');
+        console.error(
+          'Run "domstat launch" to start Chrome, or start manually:',
+        );
+        console.error('');
+        console.error(
+          '  /Applications/Google\\ Chrome.app/Contents/MacOS/Google\\ Chrome \\',
+        );
+        console.error('    --remote-debugging-port=9222');
+        process.exit(1);
+      }
+      console.error(`Error: ${error.message}`);
+    } else {
+      console.error('An unknown error occurred');
+    }
+    process.exit(1);
+  }
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const parsed = parseArgs(args);
@@ -91,39 +140,28 @@ async function main(): Promise<void> {
     process.exit(0);
   }
 
-  if (parsed.command !== 'query') {
-    console.error(`Unknown command: ${parsed.command}`);
-    console.error('Run "domstat --help" for usage.');
-    process.exit(1);
-  }
+  switch (parsed.command) {
+    case 'launch':
+      await handleLaunch(parsed.options);
+      break;
 
-  if (!parsed.selector) {
-    console.error('Error: selector is required');
-    console.error('Usage: domstat query <selector>');
-    process.exit(1);
-  }
+    case 'ping':
+      await handlePing(parsed.options);
+      break;
 
-  try {
-    const result = await query(parsed.selector, parsed.options);
-    console.log(JSON.stringify(result, null, 2));
-  } catch (error) {
-    if (error instanceof Error) {
-      if (error.message.includes('ECONNREFUSED')) {
-        console.error('Error: Cannot connect to Chrome.');
-        console.error('');
-        console.error('Start Chrome with remote debugging enabled:');
-        console.error('');
-        console.error(
-          '  /Applications/Google\\ Chrome.app/Contents/MacOS/Google\\ Chrome \\',
-        );
-        console.error('    --remote-debugging-port=9222');
+    case 'query':
+      if (!parsed.selector) {
+        console.error('Error: selector is required');
+        console.error('Usage: domstat query <selector>');
         process.exit(1);
       }
-      console.error(`Error: ${error.message}`);
-    } else {
-      console.error('An unknown error occurred');
-    }
-    process.exit(1);
+      await handleQuery(parsed.selector, parsed.options);
+      break;
+
+    default:
+      console.error(`Unknown command: ${parsed.command}`);
+      console.error('Run "domstat --help" for usage.');
+      process.exit(1);
   }
 }
 
