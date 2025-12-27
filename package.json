@@ -2,7 +2,15 @@
   "name": "@soonit/domstat",
   "version": "0.1.0",
   "description": "Query browser runtime state for AI agents via Chrome DevTools Protocol",
-  "keywords": ["cli", "browser", "cdp", "devtools", "ai", "dom", "query"],
+  "keywords": [
+    "cli",
+    "browser",
+    "cdp",
+    "devtools",
+    "ai",
+    "dom",
+    "query"
+  ],
   "license": "MIT",
   "author": "SoonIter",
   "repository": {
@@ -44,5 +52,10 @@
     "@types/node": "^24.10.4",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@8.15.4+sha256.cea6d0bdf2de3a0549582da3983c70c92ffc577ff4410cbf190817ddc35137c2",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
   }
 }

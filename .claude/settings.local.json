@@ -8,7 +8,14 @@
       "Bash(npx tsc:*)",
       "Bash(npx rstest:*)",
       "Bash(npm test:*)",
-      "Bash(npx biome check:*)"
+      "Bash(npx biome check:*)",
+      "Bash(pnpm check:*)",
+      "Bash(git -C /Users/appe/Documents/codes/domstat status)",
+      "Bash(git -C /Users/appe/Documents/codes/domstat log:*)",
+      "Bash(git -C /Users/appe/Documents/codes/domstat add src/cdp/client.ts tests/cdp/client.test.ts)",
+      "Bash(git -C /Users/appe/Documents/codes/domstat commit --amend --no-edit)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm biome check:*)"
     ]
   }
 }
