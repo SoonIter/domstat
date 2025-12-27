@@ -125,7 +125,7 @@ Launch Chrome and check connection:
 
 ```bash
 $ domstat launch
-Chrome launched on port 9222
+Chrome launched with remote-debugging-port 9222
 
 $ domstat ping
 {

@@ -51,7 +51,7 @@ export async function launch(options: LaunchOptions = {}): Promise<{
       launched: false,
       alreadyRunning: true,
       port,
-      message: `Chrome already running on port ${port}`,
+      message: `Chrome already running with remote-debugging-port ${port}`,
     };
   }
 
@@ -82,7 +82,7 @@ export async function launch(options: LaunchOptions = {}): Promise<{
       launched: true,
       alreadyRunning: false,
       port,
-      message: `Chrome launched on port ${port}`,
+      message: `Chrome launched with remote-debugging-port ${port}`,
     };
   }
 
