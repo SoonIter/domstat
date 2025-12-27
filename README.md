@@ -167,6 +167,70 @@ This loop is fast enough to run multiple times per minute.
 
 ---
 
+## AI Skill
+
+Copy this to your AI assistant's prompt to enable browser state verification:
+
+````markdown
+## Browser State Verification with domstat
+
+You have access to `domstat` - a CLI tool that queries the actual runtime state of the browser via Chrome DevTools Protocol.
+
+### Setup (one-time)
+
+Before querying, ensure Chrome is running with remote debugging:
+
+```bash
+domstat launch
+```
+
+### Commands
+
+```bash
+# Check connection
+domstat ping
+
+# Query DOM elements
+domstat query "<css-selector>"
+```
+
+### Query Response Format
+
+```json
+{
+  "exists": true,      // Element(s) found
+  "count": 1,          // Number of matches
+  "text": "Dashboard", // First element's textContent
+  "visible": true      // First element's visibility
+}
+```
+
+### When to Use
+
+After modifying front-end code and the dev server hot reloads, use `domstat query` to verify:
+
+- Element exists: `domstat query "#submit-btn"` → check `exists: true`
+- Text content: `domstat query ".error-message"` → check `text` field
+- Visibility: `domstat query ".modal"` → check `visible` field
+- Element count: `domstat query "li.item"` → check `count` field
+
+### Workflow
+
+1. Write/modify front-end code
+2. Wait for hot reload
+3. Run `domstat query "<selector>"` to verify changes
+4. If verification fails, fix the code and repeat
+
+### Best Practices
+
+- Use specific selectors (IDs, unique classes) for reliable results
+- Query after state changes (clicks, form submissions) to verify outcomes
+- Check `exists: false` to confirm elements are properly removed
+- Use `visible` to verify show/hide logic works correctly
+````
+
+---
+
 ## License
 
 MIT
