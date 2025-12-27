@@ -1,6 +1,6 @@
 {
   "name": "@soonit/domstat",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Query browser runtime state for AI agents via Chrome DevTools Protocol",
   "keywords": [
     "cli",
@@ -15,7 +15,7 @@
   "author": "SoonIter",
   "repository": {
     "type": "git",
-    "url": "https://github.com/anthropics/domstat"
+    "url": "https://github.com/sooniter/domstat"
   },
   "engines": {
     "node": ">=18"
@@ -54,7 +54,7 @@
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   },
-  "packageManager": "pnpm@8.15.4+sha256.cea6d0bdf2de3a0549582da3983c70c92ffc577ff4410cbf190817ddc35137c2",
+  "packageManager": "pnpm@10.26.2",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
