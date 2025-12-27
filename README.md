@@ -8,6 +8,59 @@ It is designed for **fast feedback loops** during local development, especially 
 
 ---
 
+## Installation
+
+```bash
+npm install -g @soonit/domstat
+```
+
+---
+
+## Quick Start
+
+### 1. Start Chrome with Remote Debugging
+
+```bash
+# macOS
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome \
+  --remote-debugging-port=9222
+
+# Linux
+google-chrome --remote-debugging-port=9222
+
+# Windows
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222
+```
+
+### 2. Navigate to Your Page
+
+Open your dev server (e.g., `http://localhost:3000`) in Chrome.
+
+### 3. Query the DOM
+
+```bash
+domstat query ".nav-bar > span"
+```
+
+---
+
+## Usage
+
+```
+domstat <command> [options]
+
+Commands:
+  query <selector>    Query DOM elements matching the CSS selector
+
+Options:
+  --port <number>     Chrome debugging port (default: 9222)
+  --host <string>     Chrome debugging host (default: localhost)
+  --help              Show help message
+  --version           Show version
+```
+
+---
+
 ## Why domstat exists
 
 Modern AI coding workflows break down on the front end because feedback is:
@@ -73,20 +126,6 @@ domstat query ".nav-bar > span"
 }
 ```
 
-Check console health:
-
-```bash
-domstat console status
-```
-
-```json
-{
-  "errors": 0,
-  "warnings": 2,
-  "lastError": null
-}
-```
-
 These outputs are intentionally short, stable, and machine‑friendly.
 
 ---
@@ -104,3 +143,9 @@ AI fixes code based on facts
 ```
 
 This loop is fast enough to run multiple times per minute.
+
+---
+
+## License
+
+MIT
