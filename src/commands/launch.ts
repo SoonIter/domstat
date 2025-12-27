@@ -1,5 +1,8 @@
 import { spawn } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
 import { createConnection } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 export interface LaunchOptions {
   port?: number;
@@ -54,7 +57,11 @@ export async function launch(options: LaunchOptions = {}): Promise<{
 
   // Launch Chrome with remote debugging
   const chromePath = getChromePath();
-  const args = [`--remote-debugging-port=${port}`];
+  const userDataDir = mkdtempSync(join(tmpdir(), 'domstat-chrome-'));
+  const args = [
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${userDataDir}`,
+  ];
 
   const child = spawn(chromePath, args, {
     detached: true,
