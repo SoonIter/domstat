@@ -94,6 +94,19 @@ src/
 - `chrome-remote-interface` — CDP communication
 - No CLI framework for now, use native `process.argv`
 
+### Acceptance Criteria
+
+- [x] `src/types.ts` with QueryResult and CDPOptions
+- [x] `src/cdp/client.ts` with CDPClient class
+- [x] `src/commands/query.ts` with query function
+- [x] `src/index.ts` CLI entry point
+- [x] Unit tests passing
+- [x] `pnpm build` succeeds
+- [x] `node dist/index.js query "body"` works with Chrome running
+- [x] Error handling for connection failures
+
+**Status: ✅ Phase 2 Complete** (2025-12-28)
+
 ---
 
 ## Phase 3: CLI Packaging
